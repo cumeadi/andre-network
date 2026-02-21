@@ -1,0 +1,25 @@
+{
+  "name": "andre-network",
+  "version": "1.0.0-alpha",
+  "private": true,
+  "description": "ANDRE — Autonomous Network for Distributed Resource Exchange",
+  "workspaces": [
+    "contracts",
+    "gateway",
+    "dashboard"
+  ],
+  "scripts": {
+    "contracts:compile": "yarn workspace andre-contracts compile",
+    "contracts:test":    "yarn workspace andre-contracts test",
+    "contracts:deploy":  "yarn workspace andre-contracts deploy",
+    "gateway:dev":       "yarn workspace andre-gateway dev",
+    "gateway:build":     "yarn workspace andre-gateway build",
+    "gateway:start":     "yarn workspace andre-gateway start",
+    "dashboard:dev":     "yarn workspace andre-dashboard dev",
+    "dashboard:build":   "yarn workspace andre-dashboard build",
+    "dev": "concurrently \"yarn gateway:dev\" \"yarn dashboard:dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

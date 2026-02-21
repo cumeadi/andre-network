@@ -1,0 +1,35 @@
+/* Tailwind base layers — must be imported before any component styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root defaults — the dashboard renders on a dark slate background */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #020617; /* slate-950 — matches bg-slate-950 */
+  color: #cbd5e1;             /* slate-300 */
+}
+
+/* Scrollbar styling — keeps the dark theme consistent in Webkit */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a; /* slate-900 */
+}
+::-webkit-scrollbar-thumb {
+  background: #334155; /* slate-700 */
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569; /* slate-600 */
+}

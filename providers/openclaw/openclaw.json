@@ -1,0 +1,45 @@
+{
+  "_comment": "Drop this into your OpenClaw config or merge with your existing openclaw.json",
+
+  "plugins": {
+    "enabled": true,
+    "load": {
+      "paths": ["./extensions/andre-provider"]
+    },
+    "entries": {
+      "andre-provider": {
+        "enabled": true
+      }
+    }
+  },
+
+  "skills": {
+    "entries": {
+      "andre-provider": {
+        "enabled": true,
+
+        "apiKey": "0xYOUR_PROVIDER_PRIVATE_KEY_HERE",
+
+        "config": {
+          "gatewayUrl":        "http://localhost:3001",
+          "rpcUrl":            "https://mainnet.base.org",
+          "contractAddress":   "",
+          "_comment_token":    "USDC by default. To earn USDT0: set tokenAddress to USDT0 address on Base once deployed.",
+          "tokenAddress":      "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+
+          "_comment_backend":  "airllm = recommended (any laptop, no GPU). Start: cd providers/airllm && python server.py",
+          "inferenceBackend":  "airllm",
+          "airllmUrl":         "http://localhost:11435",
+          "airllmModel":       "phi3",
+
+          "ollamaUrl":         "http://localhost:11434",
+          "ollamaModel":       "phi3:mini",
+
+          "autoStart":         false,
+          "pollIntervalMs":    5000,
+          "devMode":           true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="network.andre.edgeclient">
+
+    <!--
+    ═══════════════════════════════════════════════════════════════
+     PERMISSIONS
+     Every capability the ANDRE worker touches must be declared.
+     Missing any of these = silent failure on the relevant API call.
+    ═══════════════════════════════════════════════════════════════
+    -->
+
+    <!-- Required to keep AndreWorkerService alive as a Foreground Service.
+         Without this, startForeground() throws a SecurityException on API 28+. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <!-- Scopes the foreground service type — required on API 34+ (Android 14).
+         "dataSync" is the correct type for a background compute daemon. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- Read charging state and battery level via BatteryManager.
+         Part of the Golden Triangle check. -->
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+
+    <!-- Check whether the active network is metered (Wi-Fi vs cellular).
+         Used by isGoldenTriangleMet() → NET_CAPABILITY_NOT_METERED. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Read thermal status via PowerManager.getCurrentThermalStatus().
+         No extra permission needed — this API is open since API 29. -->
+
+    <!-- Receive the sticky ACTION_BATTERY_CHANGED broadcast.
+         No extra permission needed — this is an implicit sticky broadcast. -->
+
+    <!-- Post the persistent "ANDRE Node Active" notification.
+         Required on API 33+ (Android 13). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Prevent the OS from killing the process during active inference.
+         We acquire a WakeLock only while an ONNX job is running. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!--
+    ═══════════════════════════════════════════════════════════════
+     HARDWARE FEATURES
+     Declaring these as "not required" widens the install base —
+     ANDRE should run on devices without these, just more slowly.
+    ═══════════════════════════════════════════════════════════════
+    -->
+    <uses-feature android:name="android.hardware.wifi"       android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth"  android:required="false" />
+
+    <application
+        android:label="ANDRE Node"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.AndreNode"
+        android:allowBackup="true"
+        android:supportsRtl="true">
+
+        <!-- Main entry-point Activity (wallet UI, earnings screen, settings) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+        ═══════════════════════════════════════════════════════════
+         THE WORKER SERVICE
+         foregroundServiceType MUST match the uses-permission above.
+         "dataSync" = background network I/O + compute, not media/camera.
+
+         exported="false" → only our own app can start this service.
+         No third-party app should be able to trigger inference jobs.
+        ═══════════════════════════════════════════════════════════
+        -->
+        <service
+            android:name=".AndreWorkerService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync"
+            android:stopWithTask="false">
+            <!--
+            stopWithTask="false" keeps the service alive even after
+            the user swipes the app out of the recents tray.
+            The persistent foreground notification is the user's control surface.
+            -->
+        </service>
+
+        <!--
+        ═══════════════════════════════════════════════════════════
+         BOOT RECEIVER  (optional but recommended for Alpha)
+         Restarts the worker after a device reboot so node operators
+         don't need to manually relaunch the app after a restart.
+        ═══════════════════════════════════════════════════════════
+        -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true"
+            android:enabled="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

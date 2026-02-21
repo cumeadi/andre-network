@@ -1,0 +1,24 @@
+{
+  "name": "andre-mcp-server",
+  "version": "1.0.0",
+  "description": "ANDRE MCP Server — exposes edge AI inference as a tool for Claude and any MCP-compatible agent",
+  "bin": {
+    "andre-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "dev":   "ts-node-dev --respawn src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "viem":                      "^2.9.0",
+    "dotenv":                    "^16.4.5",
+    "zod":                       "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript":  "^5.4.0"
+  }
+}

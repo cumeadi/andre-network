@@ -1,0 +1,189 @@
+version: "3.9"
+
+# ════════════════════════════════════════════════════════════════════
+#  ANDRE Local Stack
+#  Starts: Gateway + Fisherman + Dashboard
+#
+#  Usage:
+#    cp .env.example .env   # fill in your keys
+#    docker compose up
+#
+#  Optional provider profiles:
+#    docker compose --profile airllm-provider up   # AirLLM hardware provider (recommended)
+#    docker compose --profile ollama up            # Ollama-based provider (alternative)
+#    docker compose --profile harness up           # multi-agent test harness
+#
+#  Services:
+#    gateway:          http://localhost:3001  (x402 facilitator + WS feed)
+#    dashboard:        http://localhost:5173  (live network monitor)
+#    fisherman:        background daemon      (fraud detection)
+#    airllm-provider:  http://localhost:11435 (AirLLM edge provider)  [--profile airllm-provider]
+#    ollama:           http://localhost:11434 (Ollama alternative)    [--profile ollama]
+#    harness:          multi-agent test harness                       [--profile harness]
+#
+#  OpenClaw providers are NOT containerised — install the extension locally.
+#  See: providers/openclaw/README.md
+#
+#  AirLLM provider: 8 GB RAM + SSD required, no GPU needed.
+#  First run downloads ~2 GB model weights to the airllm_models volume.
+# ════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── Gateway ──────────────────────────────────────────────────────
+  gateway:
+    build:
+      context:    ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      PORT:             3001
+      BASE_RPC_URL:     ${BASE_RPC_URL:-https://mainnet.base.org}
+      CONTRACT_ADDRESS:      ${CONTRACT_ADDRESS:-}
+      # PAYMENT_TOKEN_ADDRESS: any 6-decimal ERC-20 (USDC by default; USDC_ADDRESS is accepted as alias)
+      PAYMENT_TOKEN_ADDRESS: ${PAYMENT_TOKEN_ADDRESS:-0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913}
+      PINATA_JWT:            ${PINATA_JWT:-}
+      IPFS_GATEWAY:          ${IPFS_GATEWAY:-https://gateway.pinata.cloud/ipfs}
+    healthcheck:
+      test:     ["CMD", "curl", "-f", "http://localhost:3001/v1/status/health"]
+      interval: 10s
+      timeout:  5s
+      retries:  5
+    restart: unless-stopped
+
+  # ── Dashboard ─────────────────────────────────────────────────────
+  dashboard:
+    build:
+      context:    ./dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"
+    environment:
+      VITE_GATEWAY_WS_URL: ${VITE_GATEWAY_WS_URL:-ws://localhost:3001/ws}
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Fisherman ─────────────────────────────────────────────────────
+  # Defaults to AirLLM verification (hash + semantic fallback).
+  # Set LLM_BACKEND=ollama or LLM_BACKEND=openai to override.
+  # Set VERIFICATION_MODE=hash for pure hash-only (fastest, deterministic providers only).
+  fisherman:
+    build:
+      context:    ./fisherman
+      dockerfile: Dockerfile
+    environment:
+      FISHERMAN_PRIVATE_KEY: ${FISHERMAN_PRIVATE_KEY}
+      BASE_RPC_URL:          ${BASE_RPC_URL:-https://mainnet.base.org}
+      CONTRACT_ADDRESS:      ${CONTRACT_ADDRESS:-}
+      ANDRE_GATEWAY_URL:     http://gateway:3001
+      PINATA_JWT:            ${PINATA_JWT:-}
+      IPFS_GATEWAY:          ${IPFS_GATEWAY:-https://gateway.pinata.cloud/ipfs}
+      # Verification backend — airllm is the default (same hardware as providers)
+      LLM_BACKEND:           ${LLM_BACKEND:-airllm}
+      AIRLLM_URL:            ${AIRLLM_URL:-http://airllm-provider:11435}
+      AIRLLM_MODEL:          ${AIRLLM_MODEL:-phi3}
+      # Ollama fallback (if LLM_BACKEND=ollama)
+      OLLAMA_URL:            ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL:          ${OLLAMA_MODEL:-phi3:mini}
+      # Verification strategy: hash | semantic | auto (recommended)
+      VERIFICATION_MODE:     ${VERIFICATION_MODE:-auto}
+      # Judge LLM for semantic fallback (non-deterministic providers)
+      JUDGE_BACKEND:         ${JUDGE_BACKEND:-anthropic}
+      JUDGE_MODEL:           ${JUDGE_MODEL:-claude-haiku-4-5}
+      ANTHROPIC_API_KEY:     ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY:        ${OPENAI_API_KEY:-}
+      SEMANTIC_THRESHOLD:    ${SEMANTIC_THRESHOLD:-60}
+      # Sampling
+      SAMPLE_RATE:           ${SAMPLE_RATE:-0.20}
+      POLL_INTERVAL_MS:      ${POLL_INTERVAL_MS:-10000}
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── AirLLM Provider ───────────────────────────────────────────────
+  # The recommended edge provider: runs Phi-3-mini on any laptop/desktop.
+  # Requirements: 8 GB RAM, SSD (NVMe preferred). No GPU needed.
+  # First run: downloads ~2 GB of model shards into the airllm_models volume.
+  #
+  # Start with: docker compose --profile airllm-provider up
+  airllm-provider:
+    profiles:    ["airllm-provider"]
+    build:
+      context:    ./providers/airllm
+      dockerfile: Dockerfile
+    ports:
+      - "11435:11435"
+    volumes:
+      - airllm_models:/root/.airllm_models
+    environment:
+      PROVIDER_PRIVATE_KEY: ${PROVIDER_PRIVATE_KEY_0:-}
+      GATEWAY_URL:          http://gateway:3001
+      RPC_URL:              ${BASE_RPC_URL:-https://mainnet.base.org}
+      CONTRACT_ADDRESS:     ${CONTRACT_ADDRESS:-}
+      PAYMENT_TOKEN_ADDRESS: ${PAYMENT_TOKEN_ADDRESS:-0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913}
+      PINATA_JWT:           ${PINATA_JWT:-}
+      IPFS_GATEWAY:         ${IPFS_GATEWAY:-https://gateway.pinata.cloud/ipfs}
+      # AirLLM model settings
+      AIRLLM_MODEL:         ${AIRLLM_MODEL:-microsoft/Phi-3-mini-4k-instruct}
+      AIRLLM_CACHE_DIR:     /root/.airllm_models
+      AIRLLM_COMPRESS:      ${AIRLLM_COMPRESS:-4bit}
+      AIRLLM_SERVER_PORT:   11435
+      MAX_NEW_TOKENS:       ${MAX_NEW_TOKENS:-200}
+      DEV_MODE:             ${DEV_MODE:-false}
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ── Ollama (optional alternative LLM backend) ─────────────────────
+  # Use this if you prefer Ollama over AirLLM.
+  # Start with: docker compose --profile ollama up
+  # Then set LLM_BACKEND=ollama in .env (or docker compose env).
+  ollama:
+    profiles:    ["ollama"]
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Pull phi3:mini on first start
+    entrypoint: >
+      sh -c "ollama serve &
+             sleep 5 &&
+             ollama pull phi3:mini &&
+             wait"
+    restart: unless-stopped
+
+  # ── Multi-Agent Test Harness ──────────────────────────────────────
+  # Spins up N provider agents + M consumer agents to drive the economic loop.
+  # Defaults to DEV_MODE=true (no real chain, no real LLM calls).
+  # Start with: docker compose --profile harness up
+  harness:
+    profiles:    ["harness"]
+    build:
+      context:    ./providers/harness
+      dockerfile: Dockerfile
+    environment:
+      GATEWAY_URL:   http://gateway:3001
+      # AirLLM server — run airllm-provider profile alongside for real inference
+      AIRLLM_URL:    ${AIRLLM_URL:-http://airllm-provider:11435}
+      AIRLLM_MODEL:  ${AIRLLM_MODEL:-phi3}
+      # Ollama fallback for harness (optional)
+      OLLAMA_URL:    ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL:  ${OLLAMA_MODEL:-phi3:mini}
+      DEV_MODE:      ${DEV_MODE:-true}
+      N_PROVIDERS:   ${HARNESS_PROVIDERS:-3}
+      N_CONSUMERS:   ${HARNESS_CONSUMERS:-2}
+      N_JOBS:        ${HARNESS_JOBS:-20}
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: "no"   # Run once and exit
+
+volumes:
+  airllm_models:   # Persist AirLLM model shards across restarts (~2 GB)
+  ollama_models:   # Persist Ollama model weights (optional profile)

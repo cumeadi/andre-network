@@ -1,0 +1,16 @@
+{
+  "name": "@andre-network/openclaw-provider",
+  "version": "1.0.0",
+  "description": "OpenClaw extension: ANDRE Network compute provider",
+  "main": "index.ts",
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  },
+  "dependencies": {
+    "viem": "^2.21.0",
+    "@sinclair/typebox": "^0.32.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

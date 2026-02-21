@@ -1,0 +1,80 @@
+{
+  "id": "andre-provider",
+  "name": "ANDRE Network Provider",
+  "description": "Run your OpenClaw instance as a paid compute node on the ANDRE decentralised edge AI inference network. Earn USDC by serving inference jobs while you are idle.",
+  "version": "1.0.0",
+  "author": "ANDRE Network",
+  "license": "MIT",
+  "homepage": "https://github.com/your-org/andre",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "apiKey": {
+        "type": "string",
+        "description": "Provider wallet private key (0x-prefixed). Must hold ≥5 USDC + gas on Base L2."
+      },
+      "gatewayUrl": {
+        "type": "string",
+        "default": "http://localhost:3001",
+        "description": "ANDRE gateway URL"
+      },
+      "rpcUrl": {
+        "type": "string",
+        "default": "https://mainnet.base.org",
+        "description": "Base L2 JSON-RPC endpoint"
+      },
+      "contractAddress": {
+        "type": "string",
+        "description": "AndreEdgeInference contract address. Leave blank for dev/mock mode."
+      },
+      "tokenAddress": {
+        "type": "string",
+        "default": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "description": "ERC-20 payment token address on Base. USDC by default. Set to USDT0 address once deployed on Base. Legacy key 'usdcAddress' is accepted as a fallback."
+      },
+      "inferenceBackend": {
+        "type": "string",
+        "enum": ["airllm", "ollama", "openclaw-model"],
+        "default": "airllm",
+        "description": "airllm = AirLLM server (RECOMMENDED — any laptop/desktop, no GPU needed, deterministic). ollama = local Ollama alternative. openclaw-model = use OpenClaw's native model (non-deterministic, uneconomical if API cost > bounty)."
+      },
+      "airllmUrl": {
+        "type": "string",
+        "default": "http://localhost:11435",
+        "description": "AirLLM server URL (start with: cd providers/airllm && python server.py)"
+      },
+      "airllmModel": {
+        "type": "string",
+        "default": "phi3",
+        "description": "Model name sent to AirLLM server (AirLLM ignores it, but the field is required)"
+      },
+      "ollamaUrl": {
+        "type": "string",
+        "default": "http://localhost:11434"
+      },
+      "ollamaModel": {
+        "type": "string",
+        "default": "phi3:mini"
+      },
+      "autoStart": {
+        "type": "boolean",
+        "default": false,
+        "description": "Start the provider daemon automatically when OpenClaw starts."
+      },
+      "pollIntervalMs": {
+        "type": "number",
+        "default": 5000
+      },
+      "devMode": {
+        "type": "boolean",
+        "default": false,
+        "description": "Mock mode — no real transactions, no real inference. For local testing."
+      }
+    }
+  },
+  "uiHints": {
+    "apiKey": { "label": "Provider Private Key", "sensitive": true },
+    "contractAddress": { "label": "Contract Address (blank = dev mode)" }
+  },
+  "skills": ["../../skills/andre-provider"]
+}

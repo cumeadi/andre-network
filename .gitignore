@@ -1,0 +1,40 @@
+# ── Dependencies ──────────────────────────────────────────────────
+node_modules/
+.yarn/cache
+.pnp.*
+
+# ── Environment / secrets ─────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+providers/**/.env
+fisherman/.env
+gateway/.env
+
+# ── Claude Code internal state ────────────────────────────────────
+.claude/
+
+# ── Python ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# ── AirLLM model cache (can be GBs) ──────────────────────────────
+.airllm_models/
+providers/airllm/.airllm_models/
+
+# ── Hardhat / Solidity build artefacts ───────────────────────────
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+
+# ── Dashboard build ───────────────────────────────────────────────
+dashboard/dist/
+
+# ── macOS ─────────────────────────────────────────────────────────
+.DS_Store
+*.swp
