@@ -2,9 +2,11 @@
   "name": "andre-contracts",
   "version": "1.0.0",
   "scripts": {
-    "compile": "hardhat compile",
-    "test":    "hardhat test",
-    "deploy":  "hardhat run scripts/deploy.ts --network base"
+    "compile":          "hardhat compile",
+    "test":             "hardhat test",
+    "coverage":         "hardhat coverage",
+    "coverage:compare": "bash scripts/coverage-compare.sh",
+    "deploy":           "hardhat run scripts/deploy.ts --network base"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox":      "^4.0.0",

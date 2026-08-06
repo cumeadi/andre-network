@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for src/AndreEdgeInference.sol</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="../index.html">all files</a> / <a href="index.html">src/</a> AndreEdgeInference.sol
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>61/61</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">80.56% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>58/72</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>13/13</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>85/85</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line high'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+250
+251
+252
+253
+254
+255
+256
+257
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+270
+271
+272
+273
+274
+275
+276
+277
+278
+279
+280
+281
+282
+283
+284
+285
+286
+287
+288
+289
+290
+291
+292
+293
+294
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+316
+317
+318
+319
+320
+321
+322
+323
+324
+325
+326
+327
+328
+329
+330
+331
+332
+333
+334
+335
+336
+337
+338
+339
+340
+341</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">141×</span>
+<span class="cline-any cline-yes">140×</span>
+<span class="cline-any cline-yes">140×</span>
+<span class="cline-any cline-yes">123×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">47×</span>
+<span class="cline-any cline-yes">46×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">45×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">45×</span>
+<span class="cline-any cline-yes">45×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-yes">8×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-yes">3×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">60×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">58×</span>
+<span class="cline-any cline-yes">38×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">50×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">49×</span>
+<span class="cline-any cline-yes">49×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">25×</span>
+<span class="cline-any cline-yes">25×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">23×</span>
+<span class="cline-any cline-yes">23×</span>
+<span class="cline-any cline-yes">23×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">19×</span>
+<span class="cline-any cline-yes">19×</span>
+<span class="cline-any cline-yes">18×</span>
+<span class="cline-any cline-yes">18×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-yes">17×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">9×</span>
+<span class="cline-any cline-yes">7×</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-yes">9×</span>
+<span class="cline-any cline-yes">7×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+&nbsp;
+/**
+ * @title ANDRE Edge Inference — MVP (Hardened)
+ * @notice AMM pricing, USDC escrow, and Optimistic Verification for edge AI jobs.
+ * @dev Target: Base L2 (Ethereum OP-Stack chain)
+ *
+ * SECURITY FIXES vs v0:
+ *  - ReentrancyGuard on every external state-mutating call
+ *  - Pull-payment pattern: ETH never sent; USDC transferred via explicit functions
+ *  - withdrawStake(): nodes can exit cleanly when no pending jobs
+ *  - deregisterNode(): graceful cool-down / thermal exit path
+ *  - Fisherman griefing fix: msg.sender cannot be the job's original provider
+ *  - slashNode() now emits a full audit log before state mutation
+ *  - settleJob() callable by anyone after window — removes provider liveness requirement
+ *  - Uint256 overflow safety via Solidity 0.8 built-ins
+ */
+&nbsp;
+interface IERC20 {
+    function transferFrom(address sender, address recipient, uint256 amount) external returns (bool);
+    function transfer(address recipient, uint256 amount) external returns (bool);
+}
+&nbsp;
+abstract contract ReentrancyGuard {
+    uint256 private constant _NOT_ENTERED = 1;
+    uint256 private constant _ENTERED     = 2;
+    uint256 private _status = _NOT_ENTERED;
+&nbsp;
+    modifier nonReentrant() {
+        require(_status != _ENTERED, "ReentrancyGuard: reentrant call");
+        _status = _ENTERED;
+        _;
+        _status = _NOT_ENTERED;
+    }
+}
+&nbsp;
+contract AndreEdgeInference is ReentrancyGuard {
+&nbsp;
+    // =========================================================
+    //  TYPES &amp; CONSTANTS
+    // =========================================================
+&nbsp;
+    /// @notice ERC-20 payment token (USDC on Base by default).
+    /// @dev    Any 6-decimal ERC-20 stablecoin works — pass the address to the constructor.
+    ///         Named `usdc` for ABI backward-compatibility; the logic is fully token-agnostic.
+    ///         To earn USDT0, deploy a new instance with the USDT0 Base address once available.
+    IERC20  public immutable usdc;
+    address public immutable owner;
+&nbsp;
+    uint256 public constant STAKE_REQUIRED       = 5_000_000;   // 5 tokens (6 decimals)
+    uint256 public constant BASE_INFERENCE_PRICE = 500;          // 0.0005 USDC
+    uint256 public constant CHALLENGE_WINDOW     = 60;           // ~2 min on Base (1-sec blocks)
+    uint256 public constant FISHERMAN_REWARD_BPS = 5_000;        // 50% of slashed stake
+    uint256 public constant MAX_SURGE_RATIO      = 10_00;        // 10× cap on surge (in bps)
+&nbsp;
+    enum JobStatus { Null, Pending, Optimistic, Settled, Slashed }
+&nbsp;
+    struct Node {
+        uint256 stakedAmount;
+        bool    isActive;
+        bool    isDeregistering;   // Thermal/LMK cool-down flag — node stops taking new jobs
+        uint256 successfulJobs;
+        uint256 slashedJobs;
+    }
+&nbsp;
+    struct Job {
+        uint256   id;
+        address   consumer;
+        address   provider;
+        string    promptHash;      // keccak256 of prompt, stored off-chain on IPFS
+        string    outputHash;      // keccak256 of output, returned by provider
+        uint256   bounty;
+        uint256   executionBlock;
+        JobStatus status;
+    }
+&nbsp;
+    // =========================================================
+    //  STATE
+    // =========================================================
+&nbsp;
+    uint256 public activeNodesCount;
+    uint256 public pendingJobsCount;
+    uint256 public nextJobId;
+&nbsp;
+    mapping(address =&gt; Node)  public nodes;
+    mapping(uint256 =&gt; Job)   public jobs;
+&nbsp;
+    // =========================================================
+    //  EVENTS
+    // =========================================================
+&nbsp;
+    event NodeRegistered   (address indexed provider, uint256 stake);
+    event NodeDeregistered (address indexed provider);
+    event NodeSlashed      (address indexed provider, uint256 indexed jobId, address indexed fisherman, uint256 reward);
+    event StakeWithdrawn   (address indexed provider, uint256 amount);
+&nbsp;
+    event JobCreated   (uint256 indexed jobId, address indexed consumer, uint256 bounty);
+    event JobClaimed   (uint256 indexed jobId, address indexed provider);
+    event JobExecuted  (uint256 indexed jobId, address indexed provider, string outputHash);
+    event JobSettled   (uint256 indexed jobId, address indexed provider, uint256 bounty);
+&nbsp;
+    // =========================================================
+    //  CONSTRUCTOR
+    // =========================================================
+&nbsp;
+    constructor(address _usdcAddress) {
+        usdc  = IERC20(_usdcAddress);
+        owner = msg.sender;
+    }
+&nbsp;
+    // =========================================================
+    //  1. NODE REGISTRATION  —  Supply Side
+    // =========================================================
+&nbsp;
+    /**
+     * @notice Register a mobile edge node by locking 5 USDC collateral.
+     *         Approve this contract for at least STAKE_REQUIRED before calling.
+     */
+    function registerNode() external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        require(!nodes[msg.sender].isActive, "Node: already active");
+        require(
+            usdc.transferFrom(msg.sender, address(this), STAKE_REQUIRED),
+            "Node: stake transfer failed"
+        );
+&nbsp;
+        nodes[msg.sender] = Node({
+            stakedAmount:    STAKE_REQUIRED,
+            isActive:        true,
+            isDeregistering: false,
+            successfulJobs:  0,
+            slashedJobs:     0
+        });
+&nbsp;
+        unchecked { activeNodesCount++; }
+        emit NodeRegistered(msg.sender, STAKE_REQUIRED);
+    }
+&nbsp;
+    /**
+     * @notice Signal intent to stop accepting jobs (thermal / LMK cool-down).
+     *         Does NOT release stake — call withdrawStake() once all pending jobs clear.
+     */
+    function deregisterNode() external {
+        Node storage n = nodes[msg.sender];
+        require(n.isActive, "Node: not active");
+        n.isDeregistering = true;
+        n.isActive = false;
+        unchecked { <span class="missing-if-branch" title="else path not taken" >E</span>if (activeNodesCount &gt; 0) activeNodesCount--; }
+        emit NodeDeregistered(msg.sender);
+    }
+&nbsp;
+    /**
+     * @notice Withdraw stake after deregistering. Only safe once no optimistic jobs remain.
+     * @dev    For V1, the caller is responsible for waiting out any open challenge windows.
+     *         Production: add per-provider job-count tracking.
+     */
+    function withdrawStake() external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        Node storage n = nodes[msg.sender];
+        require(!n.isActive,         "Node: deregister first");
+        require(n.stakedAmount &gt; 0,  "Node: no stake to withdraw");
+&nbsp;
+        uint256 amount = n.stakedAmount;
+        n.stakedAmount = 0;
+&nbsp;
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(usdc.transfer(msg.sender, amount), "Node: stake withdraw failed");
+        emit StakeWithdrawn(msg.sender, amount);
+    }
+&nbsp;
+    // =========================================================
+    //  2. AMM  —  Algorithmic Pricing
+    // =========================================================
+&nbsp;
+    /**
+     * @notice Real-time price per inference task.
+     * @dev    Bonding curve: flat until utilisation &gt; 100%, then linear surge capped at 10×.
+     *         utilisation = (pendingJobs / activeNodes) × 100
+     */
+    function getCurrentPrice() public view returns (uint256) {
+        if (activeNodesCount == 0) {
+            return BASE_INFERENCE_PRICE * 10; // Hard supply shock: 10× emergency price
+        }
+&nbsp;
+        uint256 utilisation = (pendingJobsCount * 100) / activeNodesCount;
+&nbsp;
+        if (utilisation &lt;= 100) {
+            return BASE_INFERENCE_PRICE;
+        }
+&nbsp;
+        // Surge: +1% of base per utilisation point above 100, capped at MAX_SURGE_RATIO
+        uint256 surgePoints = utilisation - 100;
+        uint256 surgeBps    = surgePoints * 100; // Convert to bps
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (surgeBps &gt; MAX_SURGE_RATIO) surgeBps = MAX_SURGE_RATIO;
+&nbsp;
+        return BASE_INFERENCE_PRICE + (BASE_INFERENCE_PRICE * surgeBps) / 10_000;
+    }
+&nbsp;
+    // =========================================================
+    //  3. JOB SUBMISSION  —  Demand Side
+    // =========================================================
+&nbsp;
+    /**
+     * @notice Lock USDC at AMM price and broadcast job to edge network.
+     * @param  _promptHash  keccak256 of the prompt payload (stored on IPFS)
+     */
+    function submitJob(string calldata _promptHash) external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant returns (uint256 jobId) {
+        uint256 price = getCurrentPrice();
+&nbsp;
+        require(
+            usdc.transferFrom(msg.sender, address(this), price),
+            "Job: payment failed"
+        );
+&nbsp;
+        jobId = nextJobId++;
+&nbsp;
+        jobs[jobId] = Job({
+            id:             jobId,
+            consumer:       msg.sender,
+            provider:       address(0),
+            promptHash:     _promptHash,
+            outputHash:     "",
+            bounty:         price,
+            executionBlock: 0,
+            status:         JobStatus.Pending
+        });
+&nbsp;
+        unchecked { pendingJobsCount++; }
+        emit JobCreated(jobId, msg.sender, price);
+    }
+&nbsp;
+    // =========================================================
+    //  4. OPTIMISTIC EXECUTION  —  Provider Side
+    // =========================================================
+&nbsp;
+    /**
+     * @notice Mobile node claims a pending job (atomic: claim + lock).
+     */
+    function claimJob(uint256 _jobId) external {
+        Node storage node = nodes[msg.sender];
+        require(node.isActive &amp;&amp; !node.isDeregistering, "Node: not eligible");
+&nbsp;
+        Job storage job = jobs[_jobId];
+        require(job.status == JobStatus.Pending, "Job: not pending");
+&nbsp;
+        job.provider = msg.sender;
+        job.status   = JobStatus.Optimistic; // Pre-mark to prevent double-claim
+        emit JobClaimed(_jobId, msg.sender);
+    }
+&nbsp;
+    /**
+     * @notice Submit inference output. Starts the 2-minute challenge window.
+     * @param  _outputHash  keccak256 of the raw output text (matched on-chain by Fisherman)
+     */
+    function completeJob(uint256 _jobId, string calldata _outputHash) external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        Job storage job = jobs[_jobId];
+        require(job.provider == msg.sender,          "Job: not your job");
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(job.status == JobStatus.Optimistic,  "Job: wrong status");
+        require(bytes(job.outputHash).length == 0,   "Job: already submitted");
+&nbsp;
+        job.outputHash     = _outputHash;
+        job.executionBlock = block.number;
+&nbsp;
+        unchecked { <span class="missing-if-branch" title="else path not taken" >E</span>if (pendingJobsCount &gt; 0) pendingJobsCount--; }
+        emit JobExecuted(_jobId, msg.sender, _outputHash);
+    }
+&nbsp;
+    // =========================================================
+    //  5. SETTLEMENT &amp; SLASHING  —  The Wahala
+    // =========================================================
+&nbsp;
+    /**
+     * @notice Fisherman submits a fraud proof during the challenge window.
+     *         In V1, the Gateway oracle validates off-chain; on-chain we trust the oracle.
+     *         V2: replace with a proper ZK proof verifier call.
+     *
+     * @dev    Anti-griefing: fisherman cannot be the job's own provider.
+     */
+    function slashNode(uint256 _jobId) external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        Job storage job = jobs[_jobId];
+&nbsp;
+        require(job.status == JobStatus.Optimistic,                   "Slash: not in window");
+        require(bytes(job.outputHash).length &gt; 0,                     "Slash: no output yet");
+        require(block.number &lt;= job.executionBlock + CHALLENGE_WINDOW,"Slash: window closed");
+        require(msg.sender != job.provider,                           "Slash: self-slash blocked");
+&nbsp;
+        address lazyNode = job.provider;
+        Node storage node = nodes[lazyNode];
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(node.stakedAmount &gt; 0, "Slash: already slashed");
+&nbsp;
+        // ---- State mutations BEFORE external calls (CEI pattern) ----
+        uint256 stake          = node.stakedAmount;
+        node.stakedAmount      = 0;
+        node.isActive          = false;
+        node.isDeregistering   = false;
+        node.slashedJobs++;
+        job.status             = JobStatus.Slashed;
+&nbsp;
+        unchecked { <span class="missing-if-branch" title="else path not taken" >E</span>if (activeNodesCount &gt; 0) activeNodesCount--; }
+&nbsp;
+        // ---- Distribute slashed stake ----
+        uint256 fishermanCut  = (stake * FISHERMAN_REWARD_BPS) / 10_000;
+        uint256 consumerRefund = stake - fishermanCut + job.bounty;
+&nbsp;
+        emit NodeSlashed(lazyNode, _jobId, msg.sender, fishermanCut);
+&nbsp;
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(usdc.transfer(msg.sender,     fishermanCut),   "Slash: fisherman pay failed");
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(usdc.transfer(job.consumer,   consumerRefund), "Slash: consumer refund failed");
+    }
+&nbsp;
+    /**
+     * @notice Settle a job after the challenge window closes with no disputes.
+     *         Callable by anyone — removes liveness requirement on the provider.
+     */
+    function settleJob(uint256 _jobId) external nonReentrant {
+        Job storage job = jobs[_jobId];
+&nbsp;
+        require(job.status == JobStatus.Optimistic,                    "Settle: not optimistic");
+        require(bytes(job.outputHash).length &gt; 0,                      "Settle: no output yet");
+        require(block.number &gt; job.executionBlock + CHALLENGE_WINDOW,  "Settle: window open");
+&nbsp;
+        job.status = JobStatus.Settled;
+        nodes[job.provider].successfulJobs++;
+&nbsp;
+        uint256 bounty = job.bounty;
+        emit JobSettled(_jobId, job.provider, bounty);
+&nbsp;
+        require(usdc.transfer(job.provider, bounty), "Settle: transfer failed");
+    }
+&nbsp;
+    // =========================================================
+    //  VIEW HELPERS
+    // =========================================================
+&nbsp;
+    function getJob(uint256 _jobId) external view returns (Job memory) {
+        return jobs[_jobId];
+    }
+&nbsp;
+    function getNode(address _provider) external view returns (Node memory) {
+        return nodes[_provider];
+    }
+}
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="http://istanbul-js.org/" target="_blank">istanbul</a> at Sun Mar 01 2026 22:42:33 GMT-0600 (Central Standard Time)
+</div>
+</div>
+<script src="../prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="../sorter.js"></script>
+</body>
+</html>
